@@ -2,8 +2,8 @@ let game = document.getElementById('game');
 let message = document.getElementById('message');
 
 let items = [
-    '🐶','🦁','🐭','🐮','🐵','🐱','🦊','🐺',
-    '🐶','🦁','🐭','🐮','🐵','🐱','🦊','🐺'
+    '🐶','🦁','🐭','🐮','🐵','🐱','🐷','🐺',
+    '🐶','🦁','🐭','🐮','🐵','🐱','🐷','🐺'
 ];
 
 let score = 0;
@@ -13,6 +13,27 @@ let secondBox = null;
 let moves = 0;
 let locked = false;
 let timer;
+
+
+const sounds ={
+'🐶': 'dog',
+'🦁': 'lion',
+'🐭': 'mouse',
+'🐮': 'cow',
+'🐵': 'monkey',
+'🐱': 'cat',
+'🐺': 'wolf',
+'🐷': 'pig'
+
+};
+
+
+function playSound(item){
+    const audio = new Audio(`./sounds/${sounds[item]}.mp3`);
+    audio.play();
+};
+
+
 
 function startGame(){
     clearTimeout(timer);
@@ -40,6 +61,7 @@ function startGame(){
             }
 
             box.textContent = item;
+            playSound(item);
 
             if(firstBox === null){
                 firstBox = box;
